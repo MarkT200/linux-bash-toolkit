@@ -79,6 +79,7 @@ service_name() {
 # Host and port are passed as positional parameters (never interpolated into
 # the command string), so odd input cannot inject code.
 probe() {
+    # shellcheck disable=SC2016  # $0/$1 must expand in the child shell, not here
     timeout "$TIMEOUT" bash -c 'exec 3<>"/dev/tcp/$0/$1"' "$1" "$2" 2>/dev/null
 }
 
@@ -101,6 +102,7 @@ cmd_listen() {
     printf '%s%-6s %-30s %-7s %-10s %s%s\n' "$C_BOLD" PROTO ADDRESS PORT EXPOSURE PROCESS "$C_RESET"
 
     local proto state rq sq laddr peer proc addr port exposure pname
+    # shellcheck disable=SC2034  # ss columns we do not need
     while read -r proto state rq sq laddr peer proc; do
         port=${laddr##*:}
         addr=${laddr%:*}

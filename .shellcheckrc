@@ -1,0 +1,3 @@
+# ShellCheck configuration
+external-sources=true
+source-path=SCRIPTDIR

@@ -3,6 +3,7 @@
 
 # Colors are enabled only when stdout and stderr are terminals
 # and the NO_COLOR convention (https://no-color.org) is not in effect.
+# shellcheck disable=SC2034  # variables are used by the scripts that source this file
 if [[ -t 1 && -t 2 && -z "${NO_COLOR:-}" ]]; then
     C_RED=$'\033[31m'; C_GREEN=$'\033[32m'; C_YELLOW=$'\033[33m'
     C_BLUE=$'\033[34m'; C_BOLD=$'\033[1m'; C_RESET=$'\033[0m'

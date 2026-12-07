@@ -66,8 +66,9 @@ parse_args() {
         esac
     done
 
-    is_uint "$WARN" && is_uint "$CRIT" && (( WARN <= CRIT && CRIT <= 100 )) \
-        || die "Thresholds must be integers with 0 <= warn <= crit <= 100" 64
+    if ! is_uint "$WARN" || ! is_uint "$CRIT" || (( WARN > CRIT || CRIT > 100 )); then
+        die "Thresholds must be integers with 0 <= warn <= crit <= 100" 64
+    fi
     if ! is_uint "$TOP_N" || (( TOP_N < 1 )); then die "--top-n must be a positive integer" 64; fi
 }
 
@@ -103,7 +104,7 @@ make_bar() {
 }
 
 report_space() {
-    local args=(-h --output=source,fstype,size,used,avail,pcent,target)
+    local args=(-h "--output=source,fstype,size,used,avail,pcent,target")
     local t
     if (( ${#CHECK_PATHS[@]} )); then
         args+=(-- "${CHECK_PATHS[@]}")
@@ -130,7 +131,7 @@ report_space() {
 }
 
 report_inodes() {
-    local args=(--output=source,ipcent,target)
+    local args=("--output=source,ipcent,target")
     local t
     if (( ${#CHECK_PATHS[@]} )); then
         args+=(-- "${CHECK_PATHS[@]}")

@@ -3,6 +3,7 @@
 # tests/run_tests.sh - dependency-free test suite (plain bash, no bats needed).
 # Usage: bash tests/run_tests.sh
 
+# shellcheck disable=SC2012,SC2015  # ls/wc and `cmd && ok || bad` are fine in tests
 set -uo pipefail
 
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
