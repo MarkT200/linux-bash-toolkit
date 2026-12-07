@@ -1,0 +1,3 @@
+*.part
+*.lock
+.DS_Store
